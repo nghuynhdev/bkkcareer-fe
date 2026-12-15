@@ -41,7 +41,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Container>
           <SectionHeading id="jobs-title" title={dict.jobs.heading} sub={dict.jobs.sub} />
           <div className="mt-8">
-            <JobBrowser jobs={jobs} locale={lang} t={dict.jobs} clearLabel={dict.ui.clear} />
+            <JobBrowser jobs={jobs} locale={lang} t={dict.jobs} />
           </div>
         </Container>
       </section>

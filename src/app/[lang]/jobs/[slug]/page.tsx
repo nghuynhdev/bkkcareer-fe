@@ -168,6 +168,7 @@ export default async function JobPage({ params }: PageProps<"/[lang]/jobs/[slug]
                   ui={dict.ui}
                   positions={jobs.map((j) => ({ value: j.slug, label: j.title }))}
                   defaultPosition={job.slug}
+                  locale={lang}
                   intlLocale={localeMeta[lang].intl}
                 />
               </div>

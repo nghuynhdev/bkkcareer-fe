@@ -1,8 +1,7 @@
 "use client";
 
-import { Briefcase, Languages, Search } from "lucide-react";
+import { Briefcase, Languages } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -14,58 +13,35 @@ type TypeFilter = "all" | "FULL_TIME" | "PART_TIME";
 type LangFilter = "all" | "zh" | "no-zh";
 
 /**
- * Search + filters over the job list. All jobs are in the server-rendered
+ * Filters over the job list (only a handful of roles, so no text search). All jobs are in the server-rendered
  * HTML (good for SEO); filtering only hides cards on the client.
  */
-export function JobBrowser({ jobs, locale, t, clearLabel }: { jobs: Job[]; locale: Locale; t: Dictionary["jobs"]; clearLabel: string }) {
-  const [q, setQ] = useState("");
+export function JobBrowser({ jobs, locale, t }: { jobs: Job[]; locale: Locale; t: Dictionary["jobs"] }) {
   const [type, setType] = useState<TypeFilter>("all");
   const [lang, setLang] = useState<LangFilter>("all");
 
   const visible = useMemo(() => {
-    const needle = q.trim().toLowerCase();
     return new Set(
       jobs
         .filter((job) => {
           if (type !== "all" && job.employmentType !== type) return false;
           if (lang === "zh" && !job.needsChinese) return false;
           if (lang === "no-zh" && job.needsChinese) return false;
-          if (!needle) return true;
-          const hay = [job.title, job.subtitle, job.summary, ...job.tags].join(" ").toLowerCase();
-          return hay.includes(needle);
+          return true;
         })
         .map((j) => j.slug),
     );
-  }, [jobs, q, type, lang]);
+  }, [jobs, type, lang]);
 
-  const isFiltered = q !== "" || type !== "all" || lang !== "all";
+  const isFiltered = type !== "all" || lang !== "all";
   const reset = () => {
-    setQ("");
     setType("all");
     setLang("all");
   };
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-[1fr_13rem_13rem]">
-        <div className="col-span-2 md:col-span-1">
-          <label htmlFor="job-search" className="sr-only">
-            {t.searchLabel}
-          </label>
-          <Input
-            id="job-search"
-            type="search"
-            inputMode="search"
-            enterKeyHint="search"
-            autoComplete="off"
-            placeholder={t.searchPlaceholder}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onClear={() => setQ("")}
-            clearLabel={clearLabel}
-            leading={<Search aria-hidden />}
-          />
-        </div>
+      <div className="grid grid-cols-2 gap-2.5 sm:max-w-xl sm:gap-3">
         <Select
           ariaLabel={t.typeLabel}
           value={type}
