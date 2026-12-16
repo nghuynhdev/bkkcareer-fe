@@ -5,6 +5,12 @@ import type { Locale } from "@/i18n/config";
 /** Posting date of the current hiring round (YYYY-MM-DD). */
 export const DATE_POSTED = "2026-12-16";
 
+/**
+ * Last day the current round accepts applications (YYYY-MM-DD, Bangkok time).
+ * Google drops the postings after this day, so extend it if still hiring.
+ */
+export const VALID_THROUGH = "2027-03-16";
+
 /** Standard office hours for full-time roles. */
 export const OFFICE_HOURS: Record<Locale, string> = {
   th: "จันทร์ – ศุกร์ 09.00 – 18.00 น.",

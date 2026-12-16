@@ -72,6 +72,7 @@ export function jobPostingJsonLd(job: Job, locale: Locale, dict: Dictionary) {
     inLanguage: localeMeta[locale].hreflang,
     identifier: { "@type": "PropertyValue", name: company.name, value: job.slug },
     datePosted: job.datePosted,
+    validThrough: `${job.validThrough}T23:59:59+07:00`,
     employmentType: job.employmentType,
     directApply: false,
     hiringOrganization: {

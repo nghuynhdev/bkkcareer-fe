@@ -23,6 +23,7 @@ export type JobRecord = {
   employmentType: EmploymentType;
   salary: { min: number; max: number; unit: "MONTH" | "HOUR" };
   datePosted: string; // YYYY-MM-DD
+  validThrough: string; // YYYY-MM-DD, last day open
   needsChinese: boolean;
   freshGradOk: boolean;
   content: Record<Locale, JobContent>;

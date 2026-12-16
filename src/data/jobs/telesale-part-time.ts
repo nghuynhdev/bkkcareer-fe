@@ -1,4 +1,4 @@
-import { DATE_POSTED } from "./shared";
+import { DATE_POSTED, VALID_THROUGH } from "./shared";
 import type { JobRecord } from "./types";
 
 export const telesalePartTime: JobRecord = {
@@ -6,6 +6,7 @@ export const telesalePartTime: JobRecord = {
   employmentType: "PART_TIME",
   salary: { min: 50, max: 50, unit: "HOUR" },
   datePosted: DATE_POSTED,
+  validThrough: VALID_THROUGH,
   needsChinese: false,
   freshGradOk: true,
   content: {

@@ -1,4 +1,4 @@
-import { DATE_POSTED, OFFICE_HOURS } from "./shared";
+import { DATE_POSTED, OFFICE_HOURS, VALID_THROUGH } from "./shared";
 import type { JobRecord } from "./types";
 
 export const hrAdminChinese: JobRecord = {
@@ -6,6 +6,7 @@ export const hrAdminChinese: JobRecord = {
   employmentType: "FULL_TIME",
   salary: { min: 30000, max: 40000, unit: "MONTH" },
   datePosted: DATE_POSTED,
+  validThrough: VALID_THROUGH,
   needsChinese: true,
   freshGradOk: false,
   content: {
