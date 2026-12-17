@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { PopoverSheet } from "@/components/ui/popover-sheet";
-import { LOCALE_STORAGE_KEY, hasLocale, localeMeta, locales, type Locale } from "@/i18n/config";
+import { LOCALE_COOKIE, hasLocale, localeMeta, locales, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 /** Path without the locale segment: "/th/jobs/x" → "/jobs/x". */
@@ -16,6 +16,10 @@ function stripLocale(pathname: string) {
   return rest === "" || rest === "/" ? "" : rest;
 }
 
+function saveLocale(l: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
+}
+
 export function LangSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
   const rest = stripLocale(pathname);
@@ -24,11 +28,7 @@ export function LangSwitcher({ locale, label }: { locale: Locale; label: string 
   const close = useCallback(() => setOpen(false), []);
 
   function remember(l: Locale) {
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, l);
-    } catch {
-      // storage disabled (private mode); switching still works through the URL
-    }
+    saveLocale(l);
     setOpen(false);
   }
 

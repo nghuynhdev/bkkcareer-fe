@@ -2,8 +2,8 @@ export const locales = ["th", "en", "zh", "vi"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "th";
 
-/** localStorage key for the language the visitor picked. */
-export const LOCALE_STORAGE_KEY = "bkkcareer.locale";
+/** Cookie with the language the visitor picked, read by the redirects in next.config.ts. */
+export const LOCALE_COOKIE = "bkkcareer_locale";
 
 export const localeMeta: Record<
   Locale,

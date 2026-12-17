@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bkkcareer.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bkkcareer.online").replace(/\/$/, "");
 
 export const company = {
   name: "Rich and Fun",

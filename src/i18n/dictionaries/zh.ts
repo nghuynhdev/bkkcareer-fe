@@ -57,7 +57,7 @@ const zh: Dictionary = {
   about: {
     heading: "关于 Rich and Fun",
     body: [
-      "我们每天都在做 TikTok Shop：找 KOL 和达人合作、写 brief、审核内容，也负责客服聊天和售后。",
+      "我们每天都在做 TikTok Shop：找 KOL 和达人合作、写合作需求、审核内容，也负责客服聊天和售后。",
       "团队里有泰国同事，也有说中文的同事，很多岗位需要两种语言沟通。会中文或英文是加分项，营销类岗位不强制要求。",
     ],
     pointsHeading: "投递前可以先了解",

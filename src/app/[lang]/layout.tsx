@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai, Instrument_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { LocalePreference } from "@/components/layout/locale-preference";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -74,7 +73,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {skipText[lang]}
         </a>
         <JsonLd data={organizationJsonLd()} />
-        <LocalePreference />
         <SiteHeader locale={lang} dict={dict} />
         <main id="main" className="flex-1">
           {children}
