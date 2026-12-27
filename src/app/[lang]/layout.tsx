@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai, Instrument_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -78,6 +79,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {children}
         </main>
         <SiteFooter locale={lang} dict={dict} jobs={jobs} />
+        <Analytics />
       </body>
     </html>
   );
